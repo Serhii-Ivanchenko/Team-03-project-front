@@ -137,12 +137,13 @@ const userSlice = createSlice({
       .addCase(refreshToken.fulfilled, (state, action) => {
         state.token = action.payload;
       })
-      .addCase(getUsersAmount.pending, handlePendingAuth)
+      // The users counter must not block the pages, so it leaves loadingTracker alone
       .addCase(getUsersAmount.fulfilled, (state, action) => {
         state.totalAmount = action.payload.count;
-        state.loadingTracker = false;
       })
-      .addCase(getUsersAmount.rejected, handleRejectedAuth),
+      .addCase(getUsersAmount.rejected, (state, action) => {
+        state.error = action.payload;
+      }),
 });
 
 export const { resetToken, logoutAction } = userSlice.actions;
